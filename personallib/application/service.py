@@ -400,11 +400,14 @@ class LibraryService:
     def _build_loan_view(self, loan: LoanRecord) -> LoanView:
         book = self._book_repo.get_by_id(loan.book_id)
         friend = self._friend_repo.get_by_id(loan.friend_id)
+        friend_name = (
+            friend.name if friend else f"Читатель #{loan.friend_id}"
+        )
         return LoanView(
             loan=loan,
             book_title=book.title if book else f"Книга #{loan.book_id}",
             book_author=book.author if book else "Неизвестный автор",
-            friend_name=friend.name if friend else f"Читатель #{loan.friend_id}",
+            friend_name=friend_name,
             friend_phone=friend.phone if friend else None,
         )
 
