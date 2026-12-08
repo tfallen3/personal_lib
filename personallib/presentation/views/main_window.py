@@ -39,8 +39,8 @@ class PersonalLibWindow(QMainWindow):
         self._nav_buttons: Dict[int, QPushButton] = {}
 
         self.setWindowTitle("PersonalLib — Личная библиотека")
-        self.resize(1240, 780)
-        self.setMinimumSize(980, 640)
+        self.resize(1280, 800)
+        self.setMinimumSize(1020, 660)
 
         self._build_ui()
         self._apply_theme(ThemeMode.LIGHT)

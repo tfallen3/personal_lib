@@ -192,6 +192,7 @@ class CatalogView(QWidget):
         self._table.verticalHeader().setDefaultSectionSize(40)
 
         table_header = self._table.horizontalHeader()
+        table_header.setMinimumSectionSize(56)
         table_header.setSectionResizeMode(
             0,
             QHeaderView.ResizeMode.Stretch,
@@ -200,12 +201,26 @@ class CatalogView(QWidget):
             1,
             QHeaderView.ResizeMode.Interactive,
         )
-        self._table.setColumnWidth(1, 150)
-        for col in (2, 3, 4, 5):
-            table_header.setSectionResizeMode(
-                col,
-                QHeaderView.ResizeMode.ResizeToContents,
-            )
+        table_header.setSectionResizeMode(
+            2,
+            QHeaderView.ResizeMode.Fixed,
+        )
+        table_header.setSectionResizeMode(
+            3,
+            QHeaderView.ResizeMode.Interactive,
+        )
+        table_header.setSectionResizeMode(
+            4,
+            QHeaderView.ResizeMode.Fixed,
+        )
+        table_header.setSectionResizeMode(
+            5,
+            QHeaderView.ResizeMode.ResizeToContents,
+        )
+        self._table.setColumnWidth(1, 135)
+        self._table.setColumnWidth(2, 58)
+        self._table.setColumnWidth(3, 118)
+        self._table.setColumnWidth(4, 72)
 
         self._table.itemSelectionChanged.connect(self._on_selection_changed)
         self._table.itemDoubleClicked.connect(
@@ -214,7 +229,7 @@ class CatalogView(QWidget):
         splitter.addWidget(self._table)
 
         splitter.addWidget(self._build_inspector())
-        splitter.setSizes([660, 380])
+        splitter.setSizes([680, 340])
         root.addWidget(splitter, stretch=1)
 
     def _build_inspector(self) -> QFrame:
