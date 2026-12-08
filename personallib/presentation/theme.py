@@ -119,7 +119,7 @@ def build_stylesheet(p: ThemePalette) -> str:
     """Формирует QSS-таблицу стилей PyQt6 из токенов палитры."""
     return f"""
     QWidget {{
-        font-family: "Segoe UI", "Inter", sans-serif;
+        font-family: "Segoe UI", "Segoe UI Symbol", "Inter", sans-serif;
         font-size: 13px;
         color: {p.text_primary};
     }}
@@ -371,6 +371,15 @@ def build_stylesheet(p: ThemePalette) -> str:
 
     QScrollArea {{
         border: none;
+        background-color: transparent;
+    }}
+
+    QScrollArea > QWidget > QWidget,
+    QWidget#scrollInner {{
+        background-color: transparent;
+    }}
+
+    QSplitter::handle {{
         background-color: transparent;
     }}
 

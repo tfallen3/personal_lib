@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import (
     QFileDialog,
     QFrame,
@@ -117,7 +118,11 @@ class StatsView(QWidget):
 
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
+        scroll.setHorizontalScrollBarPolicy(
+            Qt.ScrollBarPolicy.ScrollBarAlwaysOff
+        )
         genres_inner = QWidget()
+        genres_inner.setObjectName("scrollInner")
         self._genres_layout = QVBoxLayout(genres_inner)
         self._genres_layout.setContentsMargins(0, 0, 6, 0)
         self._genres_layout.setSpacing(10)

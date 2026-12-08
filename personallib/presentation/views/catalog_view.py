@@ -42,6 +42,12 @@ def _format_stars(rating: int) -> str:
     return "★" * rating + "☆" * (5 - rating)
 
 
+def _format_compact_rating(rating: int) -> str:
+    if rating <= 0:
+        return "—"
+    return f"★ {rating}/5"
+
+
 class CatalogView(QWidget):
     """Основной экран управления каталогом книг."""
 
@@ -125,13 +131,14 @@ class CatalogView(QWidget):
         filter_layout.setSpacing(10)
 
         self._ent_search = QLineEdit()
+        self._ent_search.setMinimumWidth(190)
         self._ent_search.setPlaceholderText(
             "Поиск по названию, автору, ISBN или заметкам…"
         )
         self._ent_search.textChanged.connect(self._refresh_table)
 
         self._cmb_genre = QComboBox()
-        self._cmb_genre.setMinimumWidth(145)
+        self._cmb_genre.setMinimumWidth(125)
         self._cmb_genre.currentTextChanged.connect(self._on_filter_changed)
 
         self._cmb_status = QComboBox()
@@ -191,8 +198,9 @@ class CatalogView(QWidget):
         )
         table_header.setSectionResizeMode(
             1,
-            QHeaderView.ResizeMode.Stretch,
+            QHeaderView.ResizeMode.Interactive,
         )
+        self._table.setColumnWidth(1, 150)
         for col in (2, 3, 4, 5):
             table_header.setSectionResizeMode(
                 col,
@@ -217,10 +225,14 @@ class CatalogView(QWidget):
 
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
+        scroll.setHorizontalScrollBarPolicy(
+            Qt.ScrollBarPolicy.ScrollBarAlwaysOff
+        )
         inner = QWidget()
+        inner.setObjectName("scrollInner")
         layout = QVBoxLayout(inner)
-        layout.setContentsMargins(18, 18, 18, 18)
-        layout.setSpacing(14)
+        layout.setContentsMargins(16, 16, 16, 10)
+        layout.setSpacing(12)
 
         top = QHBoxLayout()
         top.setSpacing(14)
@@ -308,7 +320,16 @@ class CatalogView(QWidget):
         layout.addWidget(self._lbl_notes)
         layout.addStretch()
 
-        # Кнопки действий
+        scroll.setWidget(inner)
+        outer.addWidget(scroll, stretch=1)
+
+        # Закреплённая панель действий внизу карточки
+        footer = QWidget()
+        footer.setObjectName("scrollInner")
+        footer_layout = QVBoxLayout(footer)
+        footer_layout.setContentsMargins(16, 8, 16, 16)
+        footer_layout.setSpacing(8)
+
         primary_actions = QHBoxLayout()
         primary_actions.setSpacing(8)
         self._btn_issue = QPushButton("Выдать книгу")
@@ -321,7 +342,7 @@ class CatalogView(QWidget):
 
         primary_actions.addWidget(self._btn_issue, stretch=1)
         primary_actions.addWidget(self._btn_return, stretch=1)
-        layout.addLayout(primary_actions)
+        footer_layout.addLayout(primary_actions)
 
         secondary_actions = QHBoxLayout()
         secondary_actions.setSpacing(8)
@@ -334,10 +355,9 @@ class CatalogView(QWidget):
 
         secondary_actions.addWidget(self._btn_edit, stretch=1)
         secondary_actions.addWidget(self._btn_delete, stretch=1)
-        layout.addLayout(secondary_actions)
+        footer_layout.addLayout(secondary_actions)
 
-        scroll.setWidget(inner)
-        outer.addWidget(scroll)
+        outer.addWidget(footer)
         return card
 
     # ------------------------------------------------------------------
@@ -411,7 +431,9 @@ class CatalogView(QWidget):
             year_item = QTableWidgetItem(str(book.year))
             year_item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
             genre_item = QTableWidgetItem(book.genre or "—")
-            rating_item = QTableWidgetItem(_format_stars(book.rating))
+            rating_item = QTableWidgetItem(
+                _format_compact_rating(book.rating)
+            )
             rating_item.setForeground(QColor(self._palette.secondary))
             rating_item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
 

@@ -135,7 +135,7 @@ class BookCoverWidget(QWidget):
             self._book.author,
         )
 
-        year_rect = QRectF(21, 138, self.width() - 33, 18)
+        year_rect = QRectF(21, 132, self.width() - 36, 18)
         painter.drawText(
             year_rect,
             Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignBottom,
